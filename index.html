@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopEase - E-Commerce</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">ShopEase</div>
+  <nav>
+    <button onclick="showPage('shop')">Shop</button>
+    <button onclick="showPage('orders')">Orders</button>
+    <button id="adminNav" onclick="showPage('admin')" style="display:none">Admin</button>
+    <button id="loginNav" onclick="showPage('login')">Login</button>
+    <button id="logoutNav" onclick="logout()" style="display:none">Logout</button>
+    <button onclick="showPage('cart')">Cart (<span id="cartCount">0</span>)</button>
+  </nav>
+</header>
+
+<main>
+<section id="shop" class="page">
+  <div class="hero"><h1>Welcome to ShopEase</h1><p>Simple online shopping with secure login and order tracking.</p></div>
+  <div id="products" class="grid"></div>
+</section>
+
+<section id="login" class="page hidden">
+  <div class="card form-card"><h2>Login</h2>
+    <input id="loginEmail" placeholder="Email">
+    <input id="loginPassword" type="password" placeholder="Password">
+    <button onclick="login()">Login</button><p id="loginMsg"></p>
+    <hr><h3>New user?</h3><input id="regName" placeholder="Name">
+    <input id="regEmail" placeholder="Email"><input id="regPassword" type="password" placeholder="Password">
+    <button onclick="register()">Create Account</button><p id="regMsg"></p>
+    <small>Demo Admin: admin@example.com / admin123<br>Demo User: user@example.com / user123</small>
+  </div>
+</section>
+
+<section id="cart" class="page hidden"><h2>Your Cart</h2><div id="cartItems"></div><div id="cartTotal"></div>
+<button onclick="checkout()">Checkout</button><p id="checkoutMsg"></p></section>
+
+<section id="orders" class="page hidden"><h2>Orders</h2><div id="ordersList"></div></section>
+
+<section id="admin" class="page hidden"><h2>Admin Dashboard</h2>
+  <div class="card">
+    <h3>Add Product</h3>
+    <input id="pName" placeholder="Product name"><input id="pDesc" placeholder="Description">
+    <input id="pPrice" type="number" placeholder="Price"><input id="pStock" type="number" placeholder="Stock">
+    <input id="pImage" placeholder="Image URL"><button onclick="addProduct()">Add Product</button>
+  </div>
+  <div id="adminProducts"></div><h3>All Orders</h3><div id="adminOrders"></div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
